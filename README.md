@@ -1,17 +1,3 @@
-# Rock paper scissor CLI game
-
-**The project brief is in [PROJECT.md](./PROJECT.md).** Start there.
-
-This file is yours to write. When your project works, replace everything here
-with a description of what you built: what it does, how to run it, and a usage
-example. Write it for someone who has never seen your project before.
-
-For an example of what a finished one looks like, see the
-[Task Manager Case Study](https://github.com/The-Marcy-Lab-School/swe-casestudy-1-cli-task-manager),
-which is a working Python CLI app with investigation questions to work
-through.
-
-
 # Rock Paper Scissors CLI Game
 
 ## About
@@ -25,7 +11,7 @@ I also added a stats feature that keeps track of how many games you win, lose, o
 1. Clone the repository:
 
    ```bash
-   git clone 
+   git clone https://github.com/anthonysalas11/f26-swe-rock-paper-scissors.git
    ```
 
 2. Go into the project folder:
@@ -85,12 +71,19 @@ When playing a round, enter rock, paper, or scissors when prompted. The computer
 ## Project Structure
 
 ```text
-src/
-├── main.py
-├── menu.py
-└── game_logic.py
+f26-swe-rock-paper-scissors/
+├── src/
+│   ├── main.py
+│   ├── menu.py
+│   └── game_logic.py
+├── test.py
+├── PROJECT.md
+├── README.md
+├── REFLECTIONS.md
+└── requirements.txt
 ```
 
 - `main.py` starts the application.
-- `menu.py` handles the menu and statistics.
+- `menu.py` handles the menu.
 - `game_logic.py` contains the functions for playing the game and keeping score.
+- `test.py` contains automated tests for the game logic.
