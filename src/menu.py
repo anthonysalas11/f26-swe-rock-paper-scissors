@@ -6,7 +6,7 @@ def show_menu():
         print("1: play round")
         print("2: view stats")
         print("3: exit")
-        users_choice = input("choose actions (1-3) player").strip()
+        users_choice = input("choose actions (1-3) player ").strip()
         if users_choice == "1":
             play_round()
         elif users_choice == "2":
