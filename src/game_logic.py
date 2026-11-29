@@ -42,8 +42,11 @@ def update_stats(result):
     elif result == "tie":
         game_stats["ties"] += 1
     else:
-        print("not a valid entry")
-        raise ValueError
+        raise ValueError(f"Unknown result: {result}")
+
+
+def get_total_games():
+    return sum(game_stats.values())
 
 
 def play_round():
@@ -52,13 +55,28 @@ def play_round():
     computer_choice = get_computer_choice()
     print(f"computer chose: {computer_choice}")
     result = determine_winner(player_choice, computer_choice)
-    print(f"result: {result}")
+    if result == "win":
+        print(f"{player_choice.capitalize()} beats {computer_choice}! You win! ")
+    elif result == "loss":
+        print(f"{computer_choice.capitalize()} beats {player_choice}! You lose! ")
+    else:
+        print("It's a tie")
     return update_stats(result)
 
 
 def get_win_rate():
-    total_games = game_stats["wins"] + game_stats["losses"] + game_stats["ties"]
+    total_games = get_total_games()
     if total_games == 0:
         return 0
     win_rate = game_stats["wins"] / total_games * 100
     return round(win_rate)
+
+
+def view_stats():
+    total_games = get_total_games()
+    print("current statistics:")
+    print(f"Games won: {game_stats['wins']}")
+    print(f"Games lost: {game_stats['losses']}")
+    print(f"Games tied: {game_stats['ties']}")
+    print(f"Total games: {total_games}")
+    print(f"Win rate: {get_win_rate()}%")

@@ -1,14 +1,4 @@
-from game_logic import game_stats, get_win_rate, play_round
-
-
-def view_stats():
-    total_games = game_stats["wins"] + game_stats["losses"] + game_stats["ties"]
-    print("current statistics:")
-    print(f"Games won: {game_stats['wins']}")
-    print(f"Games lost: {game_stats['losses']}")
-    print(f"Game tied: {game_stats['ties']}")
-    print(f"Total games: {total_games}")
-    print(f"Win rate: {get_win_rate()}%")
+from game_logic import play_round, view_stats
 
 
 def show_menu():
